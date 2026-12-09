@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}ECH(0){% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/community/community.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/community/post_card.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base/base.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+<header>
+    <a href="/" class="logo">
+        <img src="{{ url_for('static',filename = 'pics/echo_logo_hover_transparent.png') }}" alt="" class="echo_hover">
+        <img src="{{ url_for('static',filename = 'pics/echo_logo_transparent.png') }}" alt="LOGO" class="echo">
+    </a>
+    <nav>
+        <a href="/community">C (O) M M U N I T Y</a>
+        <a href="/about">A B (O) U T</a>
+        <div class="navbar_actions">
+            <a href="/login" class="login">L (O) G I N</a>
+            <a href="/signup" class="signup">S I G N U P</a>
+        </div>
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

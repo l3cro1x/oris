@@ -1,0 +1,13 @@
+{% extends "base/base.html" %}
+{% block title %}Community{% endblock %}
+
+{% block content %}
+    <div class="posts_feed">
+        {% include "community/post_card.html" %}
+        {% include "community/post_card.html" %}
+        {% include "community/post_card.html" %}
+        {% include "community/post_card.html" %}
+        {% include "community/post_card.html" %}
+        {% include "community/post_card.html" %}
+    </div>
+{% endblock %}

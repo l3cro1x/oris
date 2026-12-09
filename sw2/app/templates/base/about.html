@@ -1,0 +1,12 @@
+{% extends "base/base.html" %}
+
+{% block title %}{{ super() }} - Ab(o)ut{% endblock title %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base/about.css') }}">
+{% endblock head %}
+
+{% block content %}
+    <h1>Welcome to ECH(0)</h1>
+    <p>Page-specific content goes here.</p>
+{% endblock content %}
