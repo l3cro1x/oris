@@ -8,6 +8,7 @@
 
 {% block content %}
     <form method="post" action="{{ url_for('auth.signup') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="signup-form">
             <input type="text" name = "username" placeholder="Write your username">
             <input type="text" name = "email" placeholder="Write your email">

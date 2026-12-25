@@ -1,0 +1,46 @@
+{% extends "base/base.html" %}
+
+{% block title %}{{ super() }} - {{ user.get("username") }}{% endblock title %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/users/profile.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/community/post_card.css') }}">
+{% endblock head %}
+
+{% block content %}
+    <div class="profile_container">
+        <div class="left_panel">
+            {% if user.get('avatar_url') %}
+                <img src="{{ url_for('static', filename='uploads/' ~ user.get('avatar_url')) }}"
+                     class="user_avatar" alt="pfp">
+            {% else %}
+                <img src="{{ url_for('static', filename='pics/echo_O_transparent.png') }}"
+                     class="user_avatar" alt="default avatar">
+            {% endif %}
+            <h1 class="username">{{ user.get("username") }}</h1>
+            {% if user.get("bio") %}
+                <p class="bio">{{ user.get("bio") }}</p>
+            {% endif %}
+            {% if user.get("location") %}
+                <p class="location">{{ user.get("location") }}</p>
+            {% endif %}
+            {% if is_owner %}
+                <a class="profile_btn" href="{{ url_for('posts.create_post') }}">CREATE P(O)ST</a>
+                <a class="profile_btn" href="{{ url_for('users.edit_profile') }}">EDIT PR(O)FILE</a>
+                <form action="{{ url_for('auth.logout') }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="profile_btn logout">L (O) G (O) U T</button>
+                </form>
+            {% else %}
+                <button type="button" class="profile_btn">follow</button>
+            {% endif %}
+        </div>
+        <div class="right_panel">
+            {% for post in user_posts %}
+                {% include "community/post_card.html" %}
+            {% else %}
+                <p>No posts yet</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock content %}

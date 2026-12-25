@@ -1,13 +1,13 @@
 <div class="post_container">
     <div class="post_image">
-        <div class="post_title">Title</div>
-        <img src="{{ url_for('static',filename='pics/fih.png') }}" alt="post image">
+        <div class="post_title">{{ post.get("title") }}</div>
+        <img src="{{ url_for('static',filename='uploads/' ~ post.get('image_url') )}}" alt="post image">
     </div>
     <div class="post_details">
         <div class="post_author">
-            <img src="{{ url_for('static',filename='pics/echo_O_transparent.png') }}" alt="Author avatar">
-            <h2 class="author_username">ech(o)</h2>
+            <img src="{{ url_for('static', filename='uploads/' ~ post.get('avatar_url') if post.get('avatar_url') else 'pics/echo_O_transparent.png')}}" alt="Author avatar">
+            <h2 class="author_username">{{ post.get('username') }}</h2>
         </div>
-        <a href="#" class="details_btn">Open</a>
+        <a href="{{ url_for('posts.post_details', post_id=post.get('id')) }}" class="details_btn">Open</a>
     </div>
 </div>

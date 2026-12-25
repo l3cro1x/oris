@@ -1,0 +1,80 @@
+{% extends "base/base.html" %}
+
+{% block title %}{{ super() }}{% endblock title %}
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/community/post_details.css') }}">
+{% endblock %}
+{% block content %}
+    <div class="post_details_container">
+        <div class="left_block">
+            <h1 class="post_title">{{ post.get("title") }}</h1>
+
+            {% if post.get("image_url") %}
+                <div class="post_image">
+                    <img src="{{ url_for('static', filename='uploads/' ~ post.get('image_url')) }}"
+                         alt="{{ post.get('title') }}">
+                </div>
+            {% endif %}
+        </div>
+
+        <aside class="right_block">
+            <div class="details">
+                <div class="post_author">
+                    <img src="{{ url_for('static', filename='uploads/' ~ post.get('avatar_url') if post.get('avatar_url') else 'pics/echo_O_transparent.png') }}"
+                         alt="Author avatar">
+                    <a class="author_link"
+                       href="{{ url_for('users.profile', username=post.get('username')) }}">
+                        {{ post.get('username') }}
+                    </a>
+                </div>
+                <p class="description">{{ post.get("description") }}</p>
+
+                <div class="post_tags">
+                    <span class="tags_label">TAGS:</span>
+                    {% for tag in tags %}
+                        <a href="{{ url_for('posts.posts_by_tag', tag_name=tag.get('name')) }}"
+                           class="tag">#{{ tag.get('name') }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if is_owner %}
+                <div class="owner_actions">
+                    <a class="action_btn" href="{{ url_for('posts.edit_post', post_id=post.get('id')) }}">EDIT</a>
+                    <button type="button" class="action_btn"
+                            onclick="document.getElementById('confirm_delete').showModal()">DELETE
+                    </button>
+                </div>
+
+                <dialog id="confirm_delete">
+                    <p>Delete this post?</p>
+                    <form method="post" action="{{ url_for('posts.delete_post', post_id=post.get('id')) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="button" class="action_btn" onclick="this.closest('dialog').close()">CANCEL
+                        </button>
+                        <button type="submit" class="action_btn">YES</button>
+                    </form>
+                </dialog>
+            {% endif %}
+
+            <div class="comments_title">COMMENTS</div>
+            {% if session.get('user_id') %}
+                <form class="comment_form" method="post"
+                      action="{{ url_for('comments.add_comment', post_id=post.get('id')) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <textarea name="comment" rows="1" placeholder="Write your comment" required></textarea>
+                    <button type="submit">SEND</button>
+                </form>
+            {% else %}
+                <p><a href="{{ url_for('auth.login') }}">Log in</a> to comment</p>
+            {% endif %}
+            <div class="comments">
+                {% for comment in comments %}
+                    {% include 'community/comment.html' %}
+                {% else %}
+                    <p class="no_comments">No comments yet</p>
+                {% endfor %}
+            </div>
+        </aside>
+    </div>
+{% endblock content %}

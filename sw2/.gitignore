@@ -1,0 +1,16 @@
+.venv/
+venv/
+
+__pycache__/
+*.pyc
+
+.env
+flask_session/
+
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

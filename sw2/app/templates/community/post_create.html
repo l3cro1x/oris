@@ -1,0 +1,28 @@
+{% extends "base/base.html" %}
+
+{% block title %}{{ super() }} - {% endblock title %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/community/post_create.css') }}">
+{% endblock head %}
+
+{% block content %}
+<form class="editor" method="post" enctype="multipart/form-data" action="{{ url_for('posts.create_post') }}">
+    <h1>NEW POST</h1>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <textarea class="title" name="title" rows="1" maxlength="120" placeholder="Title" ></textarea>
+    <textarea class="body" name="body" placeholder="Text" ></textarea>
+
+    <hr class="rule">
+
+    <div class="row">
+        <input class="tags" name="tags" type="text" placeholder="tags">
+        <label class="attach">
+            ADD IMAGE
+            <input type="file" name="image" accept="image/*">
+        </label>
+        <span class="filename" id="filename"></span>
+        <input type="submit" class="publish">
+    </div>
+</form>
+{% endblock content %}

@@ -1,0 +1,102 @@
+.editor {
+    box-sizing: border-box;
+    max-width: 800px;
+    margin: 24px auto;
+    border: 2px solid #000;
+    background: #fff;
+}
+
+.editor * {
+    box-sizing: border-box;
+}
+
+.editor h1 {
+    margin: 0;
+    padding: 14px 24px;
+    background: #000;
+    color: #fff;
+    font-size: 28px;
+    text-align: center;
+    letter-spacing: 0.3em;
+}
+
+.editor textarea {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 16px 24px;
+    font-family: inherit;
+    resize: none;
+}
+
+.editor .title {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.editor .body {
+    min-height: 320px;
+    font-size: 18px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.editor .rule {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #000;
+}
+
+.editor .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+}
+
+.editor .tags,
+.editor .attach,
+.editor .publish {
+    padding: 8px 16px;
+    border: 2px solid #000;
+    background: #fff;
+    color: #000;
+    font: inherit;
+}
+
+.editor .attach,
+.editor .publish {
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.editor .attach input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.editor .filename {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.editor .publish {
+    margin-left: auto;
+    background: #000;
+    color: #fff;
+}
+
+.editor .attach:hover,
+.editor .attach:focus-within {
+    background: #000;
+    color: #fff;
+}
+
+.editor .publish:hover {
+    background: #fff;
+    color: #000;
+}

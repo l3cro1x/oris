@@ -1,13 +1,14 @@
 {% extends "base/base.html" %}
 {% block title %}Community{% endblock %}
-
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/community/community.css') }}">
+{% endblock %}
 {% block content %}
     <div class="posts_feed">
-        {% include "community/post_card.html" %}
-        {% include "community/post_card.html" %}
-        {% include "community/post_card.html" %}
-        {% include "community/post_card.html" %}
-        {% include "community/post_card.html" %}
-        {% include "community/post_card.html" %}
+        {% for post in posts %}
+            {% include "community/post_card.html" %}
+        {% else %}
+            <p>No posts yet</p>
+        {% endfor %}
     </div>
 {% endblock %}

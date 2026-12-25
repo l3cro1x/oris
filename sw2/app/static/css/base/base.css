@@ -8,7 +8,9 @@ body {
 
 main {
     padding: 0 var(--side-gap);
+    padding-top: 40px;
 }
+
 header {
     display: flex;
     align-items: center;
@@ -53,6 +55,8 @@ nav {
     align-items: center;
     gap: 28px;
     margin-left: auto;
+    font-size: 18px;
+    letter-spacing: 3px;
 }
 
 .navbar_actions {
@@ -64,8 +68,8 @@ nav {
 nav a {
     color: black;
     text-decoration: none;
-    font-size: 18px;
-    letter-spacing: 3px;
+    font: inherit;
+    letter-spacing: inherit;
     white-space: nowrap;
 }
 
@@ -78,4 +82,22 @@ nav .signup {
     background: black;
     color: white;
     cursor: pointer;
+}
+
+header {
+    border-bottom: 2px solid currentColor;
+}
+.flash {
+    width: fit-content;
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 12px 20px;
+
+    color: #e5e5e5;
+    background: #252525;
+    border: 1px solid #444;
+    border-radius: 6px;
+
+    font-size: 14px;
+    text-align: center;
 }

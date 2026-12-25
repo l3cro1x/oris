@@ -1,0 +1,194 @@
+.left_block .post_title {
+    margin: 0;
+    padding: 14px 24px;
+    border: 2px solid #000;
+    background: #000;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.left_block .post_image {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    border: 2px solid #000;
+}
+
+.left_block .post_image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+}
+
+.right_block .post_tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.right_block .tag {
+    padding: 2px 10px;
+    border: 1px solid #000;
+    color: #000;
+    text-decoration: none;
+}
+
+.right_block .owner_actions {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.right_block .action_btn {
+    padding: 8px 20px;
+    border: 2px solid #000;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.right_block .action_btn:hover,
+.right_block .tag:hover {
+    background: #000;
+    color: #fff;
+}
+
+#confirm_delete {
+    padding: 24px 32px;
+    border: 2px solid #000;
+    text-align: center;
+}
+
+.post_details_container {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+    padding: 0 60px;
+}
+
+.right_block .post_author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.right_block .post_author img,
+.right_block .comments img {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.right_block .comment_form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.right_block .comment_form textarea {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 0;
+    border-bottom: 1px solid #000;
+    font: inherit;
+    resize: vertical;
+}
+
+.right_block .comment_form button {
+    padding: 8px 20px;
+    border: 2px solid #000;
+    background: #000;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.right_block .comment_container {
+    padding: 16px 0;
+    border-bottom: 1px solid #000;
+}
+
+.right_block .comment_header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.right_block .comment_header img,
+.right_block .comment_header .username {
+    margin: 0;
+}
+
+.right_block .comment_content p {
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.right_block .comment_actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.right_block .comment_actions form {
+    margin: 0;
+}
+
+.right_block .comment_actions .action_btn {
+    display: block;
+    box-sizing: border-box;
+    padding: 4px 14px;
+    font-size: 15px;
+    line-height: 1.4;
+    list-style: none;
+}
+
+.right_block .comment_edit summary::-webkit-details-marker {
+    display: none;
+}
+
+.right_block .comment_edit[open] {
+    flex: 1;
+}
+
+.right_block .comment_edit[open] summary {
+    width: fit-content;
+    margin-bottom: 8px;
+}
+
+.right_block .comment_edit textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px;
+    border: 2px solid #000;
+    font: inherit;
+    resize: vertical;
+}
+.right_block .author_link,
+.right_block .author_link:visited,
+.right_block .author_link:active {
+    color: #000;
+    font-size: 30px;
+    text-decoration: none;
+}
+
+.right_block .author_link:hover {
+    color: #000;
+    text-decoration: underline;
+}

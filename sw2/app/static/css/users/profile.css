@@ -1,0 +1,63 @@
+.profile_container {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+    padding: 0;
+}
+
+.left_panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.user_avatar {
+    box-sizing: border-box;
+    width: 225px;
+    height: 225px;
+    border: 1px solid #000;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.username,
+.bio,
+.location {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.username {
+    margin-top: 14px;
+}
+
+.profile_btn {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 8px 16px;
+    border: 2px solid #000;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.profile_btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+.right_panel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    align-items: start;
+}
+
+.right_panel > * {
+    min-width: 0;
+}

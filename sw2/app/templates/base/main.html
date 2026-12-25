@@ -1,0 +1,20 @@
+{% extends "base/base.html" %}
+
+{% block title %}{{ super() }} - Main {% endblock title %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base/main.css') }}">
+{% endblock head %}
+
+{% block content %}
+    <div class = "actions">
+    <h1 class = "main">virtual space for sharing your ideas and vision</h1>
+    <a href ="{{ url_for('posts.community_page') }}" class="explore">E X P L (O) R E</a>
+    </div>
+    <div class = "posts_feed">
+        {% for post in posts %}
+            {% include 'community/post_card.html' %}
+        {% endfor %}
+    </div>
+
+{% endblock content %}

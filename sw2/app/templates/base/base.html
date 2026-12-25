@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}ECH(0){% endblock %}</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='css/community/community.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/community/post_card.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base/base.css') }}">
-    {% block head %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/community/post_card.css') }}">
+    {% block head %}
+    {% endblock %}
 </head>
+
 <body>
 <header>
     <a href="/" class="logo">
@@ -15,15 +16,24 @@
         <img src="{{ url_for('static',filename = 'pics/echo_logo_transparent.png') }}" alt="LOGO" class="echo">
     </a>
     <nav>
-        <a href="/community">C (O) M M U N I T Y</a>
-        <a href="/about">A B (O) U T</a>
-        <div class="navbar_actions">
-            <a href="/login" class="login">L (O) G I N</a>
-            <a href="/signup" class="signup">S I G N U P</a>
-        </div>
+        <a href="{{ url_for('posts.community_page') }}">C (O) M M U N I T Y</a>
+        {% if session.get("user_id") %}
+            <a href="{{ url_for('users.profile', username=session['username']) }}"
+               class="user_profile">
+                P R (O) F I L E
+            </a>
+        {% else %}
+            <div class="navbar_actions">
+                <a href="{{ url_for('auth.login') }}" class="login">L (O) G I N</a>
+                <a href="{{ url_for('auth.signup') }}" class="signup">S I G N U P</a>
+            </div>
+        {% endif %}
     </nav>
 </header>
 <main>
+    {% for message in get_flashed_messages() %}
+        <p class="flash">{{ message }}</p>
+    {% endfor %}
     {% block content %}{% endblock %}
 </main>
 </body>

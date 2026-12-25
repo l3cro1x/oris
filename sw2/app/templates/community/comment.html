@@ -1,0 +1,39 @@
+<div class="comment_container">
+
+    <div class="comment_header">
+        {% if comment.get('avatar_url') %}
+            <img src="{{ url_for('static', filename='uploads/' ~ comment.get('avatar_url')) }}"
+                 class="user_avatar"
+                 alt="pfp">
+        {% else %}
+            <img src="{{ url_for('static', filename='pics/echo_O_transparent.png') }}"
+                 class="user_avatar" alt="default avatar">
+        {% endif %}
+
+        <h3 class="username">{{ comment.get('username') }}</h3>
+    </div>
+    <div class="comment_content">
+        <p>{{ comment.get('content') }}</p>
+    </div>
+    {% if session.get('user_id') == comment.get('user_id') %}
+
+        <div class="comment_actions">
+            <details class="comment_edit">
+                <summary class="action_btn">EDIT</summary>
+                <form method="post"
+                      action="{{ url_for('comments.edit_comment', id=comment.get('id')) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <textarea name="comment" required>{{ comment.get('content') }}</textarea>
+                    <button type="submit" class="action_btn">SAVE</button>
+                </form>
+            </details>
+
+            <form method="post" action="{{ url_for('comments.delete_comment', id=comment.get('id')) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="action_btn">DELETE</button>
+            </form>
+        </div>
+
+    {% endif %}
+
+</div>

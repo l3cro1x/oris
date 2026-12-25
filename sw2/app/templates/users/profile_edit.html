@@ -1,0 +1,30 @@
+{% extends "base/base.html" %}
+
+{% block title %}{{ super() }} - Edit Profile{% endblock title %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/users/profile_edit.css') }}">
+{% endblock head %}
+
+{% block content %}
+    <form action="{{ url_for('users.edit_profile') }}" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <textarea class="title" name="bio" rows="1" maxlength="100"
+                  placeholder="Bio">{{ user.get('bio') or '' }}</textarea>
+
+        <input name="country" list="countries" placeholder="Country" autocomplete="off"
+               value="{{ user.get('location') or '' }}">
+        <datalist id="countries">
+            {% for code, name in countries %}
+                <option value="{{ name }}"></option>
+            {% endfor %}
+        </datalist>
+
+        <label class="attach">
+            PROFILE IMAGE
+            <input type="file" name="image" accept=".jpg,.jpeg,.png">
+        </label>
+        <span class="filename" id="filename"></span>
+        <button type="submit" class="publish">SAVE</button>
+    </form>
+{% endblock content %}

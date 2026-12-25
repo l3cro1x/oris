@@ -1,10 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends "base/base.html" %}
 
-</body>
-</html>
+{% block title %}{{ super() }} - {% endblock title %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/community/post_edit.css') }}">
+{% endblock head %}
+
+{% block content %}
+<form class="editor" method="post" enctype="multipart/form-data" action="{{ url_for('posts.edit_post',post_id= post.get('id'))}}">
+    <h1>EDIT POST</h1>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <textarea class="title" name="title" rows="1" maxlength="120" placeholder="Title" required>{{ post.get("title") }}</textarea>
+    <textarea class="body" name="body" placeholder="Text" required>{{ post.get("description") }}</textarea>
+
+    <hr class="rule">
+
+    <div class="row">
+        <label class="attach">
+            CHANGE IMAGE
+            <input type="file" name="image" accept="image/*">
+        </label>
+        <span class="filename" id="filename"></span>
+        <input type="submit" class="publish">
+    </div>
+</form>
+{% endblock content %}
